@@ -7,7 +7,6 @@ export const CATEGORIAS_PRODUCTOS = [
     categoria: 'Industrial',
     productos: [
       { nombre: 'Limpiador Multiuso 5L', precio: 350 },
-      { nombre: 'Limpiador Multiuso 10L', precio: 350 },
       { nombre: 'Limpia Vidrios 2L', precio: 300 },
       { nombre: 'Lavandina 10L', precio: 350 },
       { nombre: 'Envases 10L', precio: 100 },
