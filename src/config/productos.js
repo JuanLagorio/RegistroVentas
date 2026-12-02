@@ -2,7 +2,9 @@
 // Cada producto tiene su precio de venta cargado (según lista de precios).
 // precio: null significa que todavía no tenemos un precio fijo para ese producto;
 // en ese caso el vendedor lo carga a mano al agregarlo a la venta.
-export const CATEGORIAS_PRODUCTOS = [
+// Los productos de cada categoría se muestran en orden alfabético (ver abajo),
+// así que se pueden agregar en cualquier posición de la lista.
+const CATEGORIAS = [
   {
     categoria: 'Industrial',
     productos: [
@@ -82,7 +84,15 @@ export const CATEGORIAS_PRODUCTOS = [
   },
 ]
 
-export const PRODUCTOS = CATEGORIAS_PRODUCTOS.flatMap((c) => c.productos)
+// Orden alfabético en español, con números comparados por valor (5L antes que 10L).
+const comparador = new Intl.Collator('es', { numeric: true, sensitivity: 'base' })
+
+export const CATEGORIAS_PRODUCTOS = CATEGORIAS.map((c) => ({
+  ...c,
+  productos: [...c.productos].sort((a, b) => comparador.compare(a.nombre, b.nombre)),
+}))
+
+export const PRODUCTOS =CATEGORIAS_PRODUCTOS.flatMap((c) => c.productos)
 
 const MAPA_PRECIOS = new Map(PRODUCTOS.map((p) => [p.nombre, p.precio]))
 
