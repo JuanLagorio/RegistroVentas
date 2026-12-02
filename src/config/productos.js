@@ -73,6 +73,13 @@ export const CATEGORIAS_PRODUCTOS = [
       { nombre: 'Papel Higiénico Jumbo 500 (funda 8 rollos)', precio: null },
     ],
   },
+  {
+    categoria: 'Bolsas',
+    productos: [
+      { nombre: 'Bolsa de Residuo 1,20x1', precio: 195 },
+      { nombre: 'Bolsa de Residuo 52x60', precio: 195 },
+    ],
+  },
 ]
 
 export const PRODUCTOS = CATEGORIAS_PRODUCTOS.flatMap((c) => c.productos)
