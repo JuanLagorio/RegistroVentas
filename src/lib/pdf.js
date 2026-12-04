@@ -23,6 +23,12 @@ export function generarPDF(jornada, ventas) {
     doc.text(`Vendedor: ${jornada.vendedor}`, 14, y)
   }
 
+  if (ventas.length === 0) {
+    doc.setFontSize(13)
+    doc.text('Jornada sin ventas registradas.', 14, y + 14)
+    return doc
+  }
+
   autoTable(doc, {
     startY: y + 6,
     head: [['Cliente', 'Productos', 'Total venta']],

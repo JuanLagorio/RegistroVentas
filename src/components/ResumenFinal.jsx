@@ -10,8 +10,19 @@ export default function ResumenFinal({ jornada, ventas, total, onNuevaJornada })
           {jornada.nombreReparto ? ` · ${jornada.nombreReparto}` : ''}
           {jornada.vendedor ? ` · ${jornada.vendedor}` : ''}
         </p>
-        <p className="total-final">${formatearMoneda(total)}</p>
-        <p className="subtexto">{ventas.length} venta{ventas.length === 1 ? '' : 's'} registrada{ventas.length === 1 ? '' : 's'}</p>
+        {ventas.length === 0 ? (
+          <>
+            <p className="total-final">Sin ventas</p>
+            <p className="subtexto">La jornada se cerró sin ventas registradas.</p>
+          </>
+        ) : (
+          <>
+            <p className="total-final">${formatearMoneda(total)}</p>
+            <p className="subtexto">
+              {ventas.length} venta{ventas.length === 1 ? '' : 's'} registrada{ventas.length === 1 ? '' : 's'}
+            </p>
+          </>
+        )}
 
         <button type="button" className="boton-primario" onClick={onNuevaJornada}>
           Iniciar nueva jornada

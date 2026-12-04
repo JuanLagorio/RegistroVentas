@@ -61,7 +61,8 @@ npm run dev
   "Guardar venta". Eliminar una venta pide confirmación antes de borrar.
 - **Finalizar ventas** cierra la jornada. El repartidor no genera ni
   descarga ningún PDF — solo ve un resumen y puede iniciar la próxima
-  jornada.
+  jornada. Si no vendió nada, también la puede finalizar: queda como
+  jornada **sin ventas** (total $0) en el panel y en el resumen del mes.
 - Al iniciar una nueva jornada se empieza de cero, sin perder el historial
   anterior (queda guardado en Firestore).
 

@@ -36,7 +36,7 @@ export default function ListaJornadas({ mes, jornadas, descargando, eliminando, 
                   <td data-label="Reparto">{j.nombreReparto || 'Reparto sin nombre'}</td>
                   <td data-label="Vendedor">{j.vendedor || <span className="subtexto">Sin vendedor</span>}</td>
                   <td data-label="Total" className="num total-celda">
-                    ${formatearMoneda(j.totalFinal ?? 0)}
+                    {j.totalFinal ? `$${formatearMoneda(j.totalFinal)}` : <span className="subtexto">Sin ventas</span>}
                   </td>
                   <td className="acciones">
                     <div className="acciones-fila">

@@ -16,11 +16,11 @@ export default function App() {
   const total = useMemo(() => ventas.reduce((acc, v) => acc + (v.total ?? 0), 0), [ventas])
 
   async function handleFinalizar() {
-    if (ventas.length === 0) {
-      alert('Agregá al menos una venta antes de finalizar.')
-      return
-    }
-    if (!window.confirm(`¿Finalizar la jornada con un total de $${formatearMoneda(total)}? No vas a poder agregar más ventas.`)) {
+    const pregunta =
+      ventas.length === 0
+        ? 'No hay ventas registradas en esta jornada. ¿Finalizarla como jornada sin ventas? No vas a poder agregar más ventas.'
+        : `¿Finalizar la jornada con un total de $${formatearMoneda(total)}? No vas a poder agregar más ventas.`
+    if (!window.confirm(pregunta)) {
       return
     }
     setFinalizando(true)
