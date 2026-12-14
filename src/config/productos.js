@@ -82,6 +82,16 @@ const CATEGORIAS = [
       { nombre: 'Bolsa de Residuo 52x60', precio: 195 },
     ],
   },
+  {
+    categoria: 'Kits',
+    productos: [
+      { nombre: 'Kit Cocina', precio: 450 },
+      { nombre: 'Kit Baño y Ropa', precio: 690 },
+      { nombre: 'Kit Los dos (Cocina + Baño y Ropa)', precio: 1050 },
+      { nombre: 'Kit Góndola', precio: 1010 },
+      { nombre: 'Kit Sistema 5 Colores', precio: 990 },
+    ],
+  },
 ]
 
 // Orden alfabético en español, con números comparados por valor (5L antes que 10L).
